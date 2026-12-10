@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a positive integer $k$ for which",
+      "id": "positive-integer-witness",
+      "lean_fragment": "∃ k : ℕ, 0 < k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors single out prime powers $k=p^a$, with $p$ prime and $a\\ge 1$, as a case of particular interest.",
+      "id": "prime-power-emphasis",
+      "lean_fragment": "∃ k : ℕ, 0 < k ∧\n    IsLUB",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_k(G)=\\frac{\\bigl|\\{g\\in G\\colon o(g)\\mid k\\}\\bigr|}{|G|},",
+      "id": "dividing-order-proportion",
+      "lean_fragment": "(Nat.card {g : G // orderOf g ∣ k} : ℝ) / (Nat.card G : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\epsilon_k=\\sup\\{\\rho_k(G)\\colon G\\text{ is a finite nonsolvable group}\\}.",
+      "id": "finite-nonsolvable-domain",
+      "lean_fragment": "∃ (G : Type) (groupG : Group G),\n        letI := groupG\n        Finite G ∧ ¬ Group.IsSolvable G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive integer $k$ for which $\\epsilon_k=\\tfrac12$?",
+      "id": "least-upper-bound-one-half",
+      "lean_fragment": "IsLUB\n      {r : ℝ | ∃ (G : Type) (groupG : Group G),\n        letI := groupG\n        Finite G ∧ ¬ Group.IsSolvable G ∧\n          r = (Nat.card {g : G // orderOf g ∣ k} : ℝ) / (Nat.card G : ℝ)}\n      (1 / 2 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e460b847457539e13faf380cdd0481cbfd57783d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target places the existence question over positive integers and represents the defining real supremum with IsLUB on the finite nonsolvable group ratios.",
+      "credit": "Ryan McCulloch and Lee Tae Young posed Question 6.1(2) in arXiv:2602.19340v2, page 29. Their Definition 2.1 sets the notation and their Theorems 4.4 and 1.4 supply related bounds.",
+      "motivation": "The threshold problem in Question 2.4(2) motivates studying when the supremum is exactly one half. Such a value combines a global upper bound with groups whose ratios exceed any prescribed lower threshold.",
+      "statement": "Does there exist a positive integer $k$ for which $\\epsilon_k=\\tfrac12$? The authors single out prime powers $k=p^a$, with $p$ prime and $a\\ge 1$, as a case of particular interest.",
+      "title": "McCulloch and Lee’s Question 6.1(2) on an element-order supremum of one half"
+    },
+    "zh": {
+      "contribution": "Lean 将正整数的存在量词、有限不可解群中阶整除的元素比例以及实数最小上界写入同一命题。",
+      "credit": "Ryan McCulloch 与 Lee Tae Young 在 arXiv:2602.19340v2 第 29 页提出问题 6.1(2)。定义 2.1 给出记号，定理 4.4 和 1.4 给出相关部分结果。",
+      "motivation": "问题 2.4(2) 考察比例上确界大于二分之一的取值范围。本题考察等号情形，要求对全体有限不可解群给出统一上界，并使比例能够超过任给的更低阈值。",
+      "statement": "是否存在正整数 $k$，使得 $\\epsilon_k=\\tfrac12$？作者特别关注素数幂 $k=p^a$ 的情形，其中 $p$ 为素数，$a\\ge 1$。",
+      "title": "McCulloch 与 Lee 的问题 6.1(2)：元素阶比例的上确界能否等于二分之一"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061549-82E1-McCullochLeeElementOrderSupremumOneHalf",
+  "review_scope": {
+    "boundary_cases": "The paper gives ε₁ = 1/60 and ε₄ = 7/15. For k = p^a with prime p ≥ 5 and positive integer a, its bound of one half permits equality of the supremum even though each individual group has a strictly smaller ratio.",
+    "correspondence": {
+      "conclusion": "The real number one half is the least upper bound of the set of ratios for some positive k.",
+      "correspondence": "The subtype in the numerator implements divisibility of element order, Nat.card G implements the denominator, and IsLUB implements the specified supremum.",
+      "definitions": "Definition 2.1, page 3, gives ρₖ as the fraction whose orders divide k, and εₖ as its supremum over finite nonsolvable groups.",
+      "hypotheses": "Question 2.4(1) and Proposition 2.5(4) establish the positive-integer usage, including k = 1. The group class for the supremum is finite and nonsolvable.",
+      "reviewer": "site-review-x_L1JG2kE0j0C-hVpYZpntmTYD8i6tAK50xTan6mIjw",
+      "scope": "Question 6.1(2) is registered in its affirmative form. The authorial emphasis on prime powers appears in the bilingual reading and the neighboring numbered questions retain their own scope.",
+      "source_statement": "Question 6.1(2), page 29, asks whether any k satisfies εₖ = 1/2 and gives particular attention to prime powers."
+    },
+    "dependencies": "The frozen target imports Mathlib. The source correspondence uses the paper’s Definition 2.1, Question 2.4(1), Proposition 2.5(4), and Question 6.1(2).",
+    "domains": "The witness belongs to the positive naturals, the ratios belong to the reals, and the carrier types equipped with a Group structure represent arbitrary finite groups up to isomorphism.",
+    "nonvacuity": "The finite nonsolvable A₅ supplies a ratio for any positive k. Its identity belongs to the numerator and every finite group has positive cardinality. Each ratio is at most one.",
+    "preparer": "site-publication-e460b847457539e13faf380cdd0481cbfd57783d",
+    "reviewer": "site-review-x_L1JG2kE0j0C-hVpYZpntmTYD8i6tAK50xTan6mIjw",
+    "source_sha256": "2a31c092aa69bf2ef90a702456ccf5fc5d74e6b074345ffa1619b1b2068c3fe3",
+    "target_digest": "92664f0d4cafbd5f3dc28c1fe95cac4bbc6f5616b5a73a9e70e92963355c3248"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryan McCulloch",
+      "Lee Tae Young"
+    ],
+    "locator": "§6, Question 6.1(2), printed p. 29 (PDF p. 29).",
+    "path": "README.md",
+    "prior_credit": "McCulloch and Lee pose this question in §6. Theorem 4.4(1) gives $\\epsilon_{p^a}\\le\\tfrac12$ for primes $p\\ge 5$ and integers $a\\ge 1$, and its proof gives $\\rho_{p^a}(G)<\\tfrac12$ for each finite nonsolvable group $G$. Theorem 4.4(4) gives $\\epsilon_3\\le\\tfrac12$. Theorem 1.4 and the proof of Theorem 1.2 give $\\epsilon_4=\\tfrac{7}{15}$. These results leave the existence question in 6.1(2) open in this version.",
+    "revision": "e460b847457539e13faf380cdd0481cbfd57783d",
+    "sha256": "2a31c092aa69bf2ef90a702456ccf5fc5d74e6b074345ffa1619b1b2068c3fe3"
+  },
+  "source_digest": "2a31c092aa69bf2ef90a702456ccf5fc5d74e6b074345ffa1619b1b2068c3fe3",
+  "sources": {
+    "README.md": {
+      "sha256": "2a31c092aa69bf2ef90a702456ccf5fc5d74e6b074345ffa1619b1b2068c3fe3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ k : ℕ, 0 < k ∧\n    IsLUB\n      {r : ℝ | ∃ (G : Type) (groupG : Group G),\n        letI := groupG\n        Finite G ∧ ¬ Group.IsSolvable G ∧\n          r = (Nat.card {g : G // orderOf g ∣ k} : ℝ) / (Nat.card G : ℝ)}\n      (1 / 2 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "92664f0d4cafbd5f3dc28c1fe95cac4bbc6f5616b5a73a9e70e92963355c3248"
+  },
+  "target_id": "proposition"
+}

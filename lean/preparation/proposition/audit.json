@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Definition 2.1 introduces its notation for k > 1. Proposition 2.5(4) gives ε₁ = 1/60, so including k = 1 follows the later usage and supplies no witness.",
+      "clause": "positive-integer-witness",
+      "conclusion": "The witness must meet the half-supremum requirement in the rest of the conjunction. Merely supplying a positive integer discharges only the first conjunct.",
+      "definitions": "The symbol k simultaneously indexes the proportion and its supremum. The same bound variable occurs in orderOf g ∣ k.",
+      "dependencies": "The formal quantifier and positivity predicate use Mathlib natural numbers. Question 2.4(1) and Proposition 2.5(4) justify using the positive domain here.",
+      "hypotheses": "Positivity of k is the restriction on the witness. Question 2.4(1) explicitly uses positive integers and the paper gives a value at k = 1.",
+      "nonvacuity": "The parameter domain contains 1 and every larger natural number. The group class used for each parameter includes the finite nonsolvable group A₅.",
+      "quantifiers": "Question 6.1(2) quantifies existentially over the single parameter k. Lean binds one natural number and requires it to be positive.",
+      "scope_and_credit": "Ryan McCulloch and Lee Tae Young pose the existence question in Question 6.1(2). Its witness ranges over the positive integers used throughout the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exponent of 1 includes prime values of k. Exponent 0 gives k = 1, which lies in the overall positive domain and has the separate value recorded in Proposition 2.5(4).",
+      "clause": "prime-power-emphasis",
+      "conclusion": "A prime-power witness would prove the stated existence proposition. A disproof calls for excluding equality for every positive integer, including all prime powers.",
+      "definitions": "The displayed form p raised to a, with prime base p and positive integer exponent a, specifies the class the authors highlight.",
+      "dependencies": "The paper wording on page 29 fixes the scope of this emphasis. Theorem 4.4 addresses related prime-power bounds as mathematical background.",
+      "hypotheses": "Primality and exponent positivity describe the highlighted prime-power case. The fixed witness in Lean is governed by the positive-integer predicate.",
+      "nonvacuity": "Prime powers of positive exponent exist, such as 2. Composite integers with two distinct prime factors are also covered by the existential domain.",
+      "quantifiers": "The question asks whether there is any k and then highlights prime powers. The Lean existential therefore ranges over all positive k.",
+      "scope_and_credit": "The authors explicitly emphasize prime powers in Question 6.1(2). The numbered question asks one existence proposition with that emphasis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has order one and is counted for any positive k. For k = 1 the identity alone is counted, in agreement with the paper’s endpoint treatment.",
+      "clause": "dividing-order-proportion",
+      "conclusion": "The real number in the ratio equals the paper’s ρₖ(G), with the element order as the divisor and k as the dividend.",
+      "definitions": "Definition 2.1 specializes its subset S to G. Lean uses orderOf g, the cardinality of the qualified subtype and the cardinality of the full carrier.",
+      "dependencies": "The ratio uses Mathlib orderOf, Nat.card, real coercions and real division. Definition 2.1 gives the ratio and Proposition 2.5(2) relates it to exact-order suprema.",
+      "hypotheses": "The ambient carrier has its group structure and is finite. The cardinalities are cast to real numbers before forming the quotient.",
+      "nonvacuity": "A group has an identity, so the finite carrier has positive cardinality and the denominator is positive. The identity also makes the numerator positive.",
+      "quantifiers": "For each fixed k and given G, the numerator runs over elements g of G and counts precisely the elements meeting the order criterion.",
+      "scope_and_credit": "McCulloch and Lee define the dividing-order proportion in Definition 2.1. The exact-order proportion is a separate function with the same supremum by Proposition 2.5(2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trivial groups and all solvable groups are excluded by the solvability predicate. Every admitted carrier is nonempty because it has a group identity.",
+      "clause": "finite-nonsolvable-domain",
+      "conclusion": "The ratios in the Lean set come from the full class in Definition 2.1, up to group isomorphism. The chosen small universe covers each finite group via a finite representative.",
+      "definitions": "The set underlying εₖ consists of the dividing-order ratios of finite nonsolvable groups. Every abstract finite group has a finite small representative preserving orders and cardinalities.",
+      "dependencies": "The target uses Mathlib Group, Finite and Group.IsSolvable. Corollary 2.7 gives a reduction to particular monolithic quotients as a method for studying the supremum.",
+      "hypotheses": "Finite G imposes finiteness and the negated solvability predicate imposes nonsolvability. The local instance supplies the group law used by orderOf and Group.IsSolvable.",
+      "nonvacuity": "Proposition 2.5(4) cites A₅ as a finite nonsolvable group. It supplies a member of the ratio set for each k and all ratios are bounded above by one.",
+      "quantifiers": "Membership of a real value in the ratio set uses an existential group structure on a carrier. The least-upper-bound predicate applies to all values so represented.",
+      "scope_and_credit": "Definition 2.1 uses all finite nonsolvable groups. The separate Question 6.1(5) imposes monolithic group hypotheses and requires an infinite family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A group attaining one half would give a value at the proposed supremum. The IsLUB condition also allows ratios strictly below one half with values arbitrarily close to it.",
+      "clause": "least-upper-bound-one-half",
+      "conclusion": "The target is the affirmative existence statement that εₖ equals one half. Its negation excludes that equality for every positive k.",
+      "definitions": "IsLUB expresses that the real fraction one half is an upper bound and is below or equal to every upper bound of the set of ratios.",
+      "dependencies": "The target imports Mathlib and expresses the supremum via IsLUB. Definition 2.1 and Question 6.1(2) give its meaning and Theorem 4.4 gives one-sided comparison bounds.",
+      "hypotheses": "The set being bounded consists of ratios from finite nonsolvable groups for the same fixed positive k. The real constant is exactly 1 divided by 2.",
+      "nonvacuity": "The group A₅ supplies a ratio for every k and every ratio lies in the real interval from zero to one. The least-upper-bound specification has its ordinary real interpretation.",
+      "quantifiers": "For the chosen k each attainable ratio is at most one half, and every real threshold strictly below one half is exceeded by some attainable ratio.",
+      "scope_and_credit": "Section 6 explicitly presents the existence question as open in arXiv version 2. The paper gives partial bounds and a different sharp value at k = 4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b4da7a0f0452ace3a95b4b94730147146badaff05758dbaa1d0c3e9da9109e62",
+  "repository": "lean4human/L4H-20261210-061549-82E1-McCullochLeeElementOrderSupremumOneHalf",
+  "reviewer_operation": "site-review-x_L1JG2kE0j0C-hVpYZpntmTYD8i6tAK50xTan6mIjw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for all mathematical content of Question 6.1(2) and Definition 2.1 applied to whole groups. They cover the positive witness k, the prime-power emphasis, the dividing-order ratio and the finite nonsolvable domain, and the equality of their least upper bound to the real number one half. Question 2.4(1) and Proposition 2.5(4) confirm the treatment of k = 1. The exact-order ratio, the attained-maximum questions, and the strict threshold questions have their own coordinates in the paper. The registered affirmative proposition admits the standard proof and disproof obligations in the frozen manuscript.",
+  "source_digest": "2a31c092aa69bf2ef90a702456ccf5fc5d74e6b074345ffa1619b1b2068c3fe3",
+  "target_id": "proposition"
+}
