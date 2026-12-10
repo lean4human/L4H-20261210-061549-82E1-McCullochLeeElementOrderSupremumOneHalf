@@ -24,6 +24,30 @@
           "value": "这是问题 2.4(2) 所考察阈值的等号情形。若 $\\epsilon_k=\\tfrac12$，所有有限不可解群的整除阶比例都至多为二分之一，而且任给一个小于二分之一的实数，都有一个这样的群，其比例大于该数。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper gives ε₁ = 1/60 and ε₄ = 7/15. For k = p^a with prime p ≥ 5 and positive integer a, its bound of one half permits equality of the supremum even though each individual group has a strictly smaller ratio.",
+        "correspondence": {
+          "conclusion": "The real number one half is the least upper bound of the set of ratios for some positive k.",
+          "correspondence": "The subtype in the numerator implements divisibility of element order, Nat.card G implements the denominator, and IsLUB implements the specified supremum.",
+          "definitions": "Definition 2.1, page 3, gives ρₖ as the fraction whose orders divide k, and εₖ as its supremum over finite nonsolvable groups.",
+          "hypotheses": "Question 2.4(1) and Proposition 2.5(4) establish the positive-integer usage, including k = 1. The group class for the supremum is finite and nonsolvable.",
+          "reviewer": "site-review-x_L1JG2kE0j0C-hVpYZpntmTYD8i6tAK50xTan6mIjw",
+          "scope": "Question 6.1(2) is registered in its affirmative form. The authorial emphasis on prime powers appears in the bilingual reading and the neighboring numbered questions retain their own scope.",
+          "source_statement": "Question 6.1(2), page 29, asks whether any k satisfies εₖ = 1/2 and gives particular attention to prime powers."
+        },
+        "dependencies": "The frozen target imports Mathlib. The source correspondence uses the paper’s Definition 2.1, Question 2.4(1), Proposition 2.5(4), and Question 6.1(2).",
+        "domains": "The witness belongs to the positive naturals, the ratios belong to the reals, and the carrier types equipped with a Group structure represent arbitrary finite groups up to isomorphism.",
+        "evidence": {
+          "audit_sha256": "b084d9e521ddc9525ce3d4fb76c3ddf717b5708c26b93a49373224a9e1686fa3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b4da7a0f0452ace3a95b4b94730147146badaff05758dbaa1d0c3e9da9109e62"
+        },
+        "nonvacuity": "The finite nonsolvable A₅ supplies a ratio for any positive k. Its identity belongs to the numerator and every finite group has positive cardinality. Each ratio is at most one.",
+        "preparer": "site-publication-e460b847457539e13faf380cdd0481cbfd57783d",
+        "reviewer": "site-review-x_L1JG2kE0j0C-hVpYZpntmTYD8i6tAK50xTan6mIjw",
+        "source_sha256": "2a31c092aa69bf2ef90a702456ccf5fc5d74e6b074345ffa1619b1b2068c3fe3",
+        "target_digest": "92664f0d4cafbd5f3dc28c1fe95cac4bbc6f5616b5a73a9e70e92963355c3248"
+      },
       "source": {
         "authors": [
           "Ryan McCulloch",
@@ -35,7 +59,7 @@
         "revision": "e460b847457539e13faf380cdd0481cbfd57783d",
         "sha256": "2a31c092aa69bf2ef90a702456ccf5fc5d74e6b074345ffa1619b1b2068c3fe3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92664f0d4cafbd5f3dc28c1fe95cac4bbc6f5616b5a73a9e70e92963355c3248"
     }
   }
