@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061549-82E1-McCullochLeeElementOrderSupremumOneHalf",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a positive integer $k$ for which $\\epsilon_k=\\tfrac12$? The authors single out prime powers $k=p^a$, with $p$ prime and $a\\ge 1$, as a case of particular interest.",
+          "title": "McCulloch and Lee’s Question 6.1(2) on an element-order supremum of one half",
+          "value": "This is the boundary case for the threshold in Question 2.4(2). When $\\epsilon_k=\\tfrac12$, every finite nonsolvable group has proportion at most one half, and some such group has proportion greater than any prescribed real number below one half."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $k$，使得 $\\epsilon_k=\\tfrac12$？作者特别关注素数幂 $k=p^a$ 的情形，其中 $p$ 为素数，$a\\ge 1$。",
+          "title": "McCulloch 与 Lee 的问题 6.1(2)：元素阶比例的上确界能否等于二分之一",
+          "value": "这是问题 2.4(2) 所考察阈值的等号情形。若 $\\epsilon_k=\\tfrac12$，所有有限不可解群的整除阶比例都至多为二分之一，而且任给一个小于二分之一的实数，都有一个这样的群，其比例大于该数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ryan McCulloch",
+          "Lee Tae Young"
+        ],
+        "locator": "§6, Question 6.1(2), printed p. 29 (PDF p. 29).",
+        "path": "README.md",
+        "prior_credit": "McCulloch and Lee pose this question in §6. Theorem 4.4(1) gives $\\epsilon_{p^a}\\le\\tfrac12$ for primes $p\\ge 5$ and integers $a\\ge 1$, and its proof gives $\\rho_{p^a}(G)<\\tfrac12$ for each finite nonsolvable group $G$. Theorem 4.4(4) gives $\\epsilon_3\\le\\tfrac12$. Theorem 1.4 and the proof of Theorem 1.2 give $\\epsilon_4=\\tfrac{7}{15}$. These results leave the existence question in 6.1(2) open in this version.",
+        "revision": "e460b847457539e13faf380cdd0481cbfd57783d",
+        "sha256": "2a31c092aa69bf2ef90a702456ccf5fc5d74e6b074345ffa1619b1b2068c3fe3"
+      },
+      "state": "preparing",
+      "target_digest": "92664f0d4cafbd5f3dc28c1fe95cac4bbc6f5616b5a73a9e70e92963355c3248"
+    }
+  }
 }
